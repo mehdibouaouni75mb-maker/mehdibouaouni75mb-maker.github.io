@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.mehdibouaouni75mb_maker.kazemori",
+    "sha256_cert_fingerprints": ["6F:25:87:F3:18:B4:1B:D4:9D:E1:CA:96:27:11:EA:5D:00:40:1E:08:F0:0B:54:CD:1D:8A:12:A3:B6:3B:DD:60"]
+  }
+}]
