@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "io.github.mehdibouaouni75mb_maker.kazemori",
-    "sha256_cert_fingerprints": ["6F:25:87:F3:18:B4:1B:D4:9D:E1:CA:96:27:11:EA:5D:00:40:1E:08:F0:0B:54:CD:1D:8A:12:A3:B6:3B:DD:60"]
+    "sha256_cert_fingerprints": [
+      "86:B6:23:D9:84:6C:80:4C:DC:E4:20:6C:53:7A:19:BF:A9:5C:BA:2A:4A:66:0D:8C:8D:4A:AE:0D:F5:52:EC:69",
+      "6F:25:87:F3:18:B4:1B:D4:9D:E1:CA:96:27:11:EA:5D:00:40:1E:08:F0:0B:54:CD:1D:8A:12:A3:B6:3B:DD:60"
+    ]
   }
 }]
