@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kazemori : nouveautés</title>
+<meta name="description" content="Ce qui change dans Kazemori, version après version. What’s new in Kazemori.">
+<meta name="theme-color" content="#101a2c">
+<meta property="og:title" content="Kazemori : nouveautés">
+<meta property="og:description" content="Ce qui change dans le jeu, version après version.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mehdibouaouni75mb-maker.github.io/nouveautes/">
+<meta property="og:image" content="https://mehdibouaouni75mb-maker.github.io/nouveautes/img/partage.jpg">
+<link rel="icon" href="img/icone.png">
+<style>
+@font-face{font-family:Mincho;src:url(fonts/shippori-mincho-b1-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Zen;src:url(fonts/zen-kaku-gothic-new-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Zen;src:url(fonts/zen-kaku-gothic-new-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--nuit:#101a2c;--texte:#e9e4d6;--doux:#b3b9c4;--or:#f0d58c;--papier:#f6ecd6;--encre:#2a1d14;--trait:#2c3a52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--texte);font:500 17px/1.55 Zen,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Mincho,Georgia,serif;font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+header{position:relative;height:clamp(320px,56vw,760px);background:url(img/foret.webp) 45% 100%/cover}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a102066,#0a102000 35%,#101a2c00 78%,#101a2c)}
+.haut{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;max-width:1080px;margin:auto;padding:20px max(16px,4vw)}
+h1{font-size:clamp(30px,5.4vw,56px);color:#fff;text-shadow:0 2px 14px #0a1020,0 0 3px #0a1020}
+h1 small{display:block;font:700 clamp(16px,1.8vw,20px)/1.4 Zen,system-ui,sans-serif;color:var(--or)}
+.langues{display:flex;border-radius:10px;overflow:hidden;background:#0a1020cc;flex:none}
+.langues button{min-width:48px;min-height:44px;border:0;background:none;color:var(--texte);font:700 16px Zen,system-ui,sans-serif;cursor:pointer}
+.langues button[aria-pressed=true]{background:var(--or);color:var(--encre)}
+button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+main{position:relative;z-index:1;max-width:1080px;margin:-28px auto 0;padding:0 max(16px,4vw) 40px}
+article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 32px;padding:34px 0;border-bottom:1px solid var(--trait)}
+article:last-child{border:0}
+.quand{color:var(--doux);font-size:16px}
+.quand b{display:block;color:var(--or);font-size:18px}
+h2{font-size:clamp(24px,3vw,32px);color:#fff}
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;max-width:66ch}
+li b{display:block;font-size:15px;line-height:1.4}
+.nouveau b{color:#8fd9a8}.equilibrage b{color:var(--or)}.correction b{color:#f5a8bf}
+article:first-child{background:var(--papier);color:var(--encre);border:0;border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 14px 40px #0008}
+article:first-child h2{color:var(--encre);font-size:clamp(28px,4vw,42px)}
+article:first-child .quand{color:#6b5645}
+article:first-child .quand b{color:#8a2f22}
+article:first-child .nouveau b{color:#1f6b3d}article:first-child .equilibrage b{color:#7a5200}article:first-child .correction b{color:#a02a50}
+.image{grid-template-columns:170px minmax(0,1fr) minmax(120px,240px)}
+.image img{width:100%;height:auto;align-self:center}
+.etat{padding:34px;background:var(--papier);color:var(--encre);border-radius:18px}
+footer{max-width:1080px;margin:auto;padding:0 max(16px,4vw) 48px;color:var(--doux);font-size:16px}
+@media(max-width:700px){
+ article,.image{grid-template-columns:minmax(0,1fr)}
+ .quand b{display:inline;margin-right:8px}
+ .image img{max-width:210px;justify-self:center}
+}
+</style>
+</head>
+<body>
+<header><div class="haut">
+ <h1><small>Kazemori</small><span id="titre">Nouveautés</span></h1>
+ <div class="langues" role="group" aria-label="Langue / Language">
+  <button type="button" id="fr" aria-label="Français">FR</button><button type="button" id="en" aria-label="English">EN</button>
+ </div>
+</div></header>
+<main id="liste"><p class="etat">Chargement… / Loading…</p></main>
+<footer id="pied"></footer>
+<script>
+{
+// Les nouveautés viennent du jeu lui-même (JEU) : la page suit donc chaque publication.
+// ARCHIVE est une copie gardée ici, utilisée seule si le site du jeu est fermé.
+const JEU = '../Kazemori/nouveautes.json', ARCHIVE = 'nouveautes.json';
+const T = {
+  fr: { titre: 'Nouveautés', a: 'à', nouveau: 'Nouveau', equilibrage: 'Équilibrage', correction: 'Corrigé',
+    pied: 'Ton numéro de version est affiché dans le menu Pause du jeu.', erreur: 'La liste ne s’affiche pas pour le moment. Vérifie ta connexion, puis recharge la page.' },
+  en: { titre: 'What’s new', a: 'to', nouveau: 'New', equilibrage: 'Balance', correction: 'Fixed',
+    pied: 'Your version number is shown in the game’s Pause menu.', erreur: 'The list can’t be shown right now. Check your connection, then reload the page.' }
+};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const num = v => parseInt(String(v).replace(/\D/g, ''), 10) || 0;
+const memo = { get() { try { return localStorage.getItem('kz_news_lang'); } catch { return null; } }, set(l) { try { localStorage.setItem('kz_news_lang', l); } catch {} } };
+let liste = null;
+let lang = new URLSearchParams(location.search).get('lang') || memo.get() || (/^fr/i.test(navigator.language) ? 'fr' : 'en');
+if (!T[lang]) lang = 'fr';
+
+const valide = x => x && !x.interne && Array.isArray(x.versions) && x.versions.length && /^\d{4}-\d\d-\d\d$/.test(x.date) && x.titre && Array.isArray(x.points);
+const lire = async url => { try { const r = await fetch(url, { cache: 'no-cache' }); const j = r.ok ? await r.json() : null; return Array.isArray(j) ? j.filter(valide) : null; } catch { return null; } };
+
+function dessine() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = 'Kazemori : ' + t.titre.toLowerCase();
+  $('titre').textContent = t.titre; $('pied').textContent = t.pied;
+  for (const l of ['fr', 'en']) $(l).setAttribute('aria-pressed', l === lang);
+  if (!liste) return;
+  if (!liste.length) { $('liste').replaceChildren(el('p', 'etat', t.erreur)); return; }
+  $('liste').replaceChildren(...liste.map(x => {
+    const img = /^[\w-]+\.(webp|png|jpg)$/.test(x.image || '') ? x.image : '';
+    const a = el('article', img && 'image'), q = el('div', 'quand'), c = el('div'), ul = el('ul');
+    const v = x.versions, [an, mois, jour] = x.date.split('-').map(Number);
+    q.append(el('b', '', v.length > 1 ? `${v[0]} ${t.a} ${v[v.length - 1]}` : v[0]),
+      new Date(an, mois - 1, jour).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+    let avant = '';
+    for (const p of x.points) { const k = ['nouveau', 'equilibrage', 'correction'].includes(p.type) ? p.type : 'nouveau', li = el('li', k); if (k !== avant) li.append(el('b', '', t[k])); avant = k; li.append(p[lang] || p.fr || ''); ul.append(li); }
+    c.append(el('h2', '', x.titre[lang] || x.titre.fr), ul); a.append(q, c);
+    if (img) { const i = el('img'); i.src = 'img/' + img; i.alt = ''; i.onerror = () => i.remove(); a.append(i); }
+    return a;
+  }));
+}
+for (const l of ['fr', 'en']) $(l).addEventListener('click', () => { lang = l; memo.set(l); dessine(); });
+dessine();
+Promise.all([lire(ARCHIVE), lire(JEU)]).then(([archive, jeu]) => {
+  // Une version présente dans le jeu remplace celle de l'archive.
+  const vues = new Set((jeu || []).flatMap(x => x.versions));
+  liste = [...(jeu || []), ...(archive || []).filter(x => !x.versions.some(v => vues.has(v)))]
+    .sort((a, b) => num(b.versions[b.versions.length - 1]) - num(a.versions[a.versions.length - 1]));
+  dessine();
+});
+}
+</script>
+</body>
+</html>
